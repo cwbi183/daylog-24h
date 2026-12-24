@@ -377,15 +377,15 @@ input, textarea, select { outline: none; }
 .line-row {
   position: relative;
   display: flex; align-items: flex-start; gap: 8px;
-  padding: 5px 4px 5px 18px; border-radius: 7px; flex-wrap: wrap;
+  padding: 5px 2px; border-radius: 7px; flex-wrap: wrap;
   transition: background .12s, box-shadow .12s, opacity .12s;
 }
 .line-row:hover, .line-row:focus-within { background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
 .line-row.dragging { opacity: .45; }
 .line-row.drag-over { box-shadow: 0 -2px 0 0 var(--accent); background: var(--accent-soft); }
-.line-gutter { width: 22px; flex: 0 0 22px; display: flex; align-items: center; justify-content: center; padding-top: 9px; }
+.line-gutter { width: 20px; flex: 0 0 20px; display: flex; align-items: center; justify-content: center; padding-top: 9px; }
 .drag-handle {
-  position: absolute; left: 2px; top: 12px;
+  position: absolute; left: -16px; top: 12px;
   width: 14px; font-size: 12px; line-height: 1; color: var(--ink-3); cursor: grab;
   opacity: 0; user-select: none; text-align: center; transition: opacity .15s, color .15s;
 }
@@ -424,6 +424,8 @@ input, textarea, select { outline: none; }
 .line-row.is-done .line-input { text-decoration: line-through; color: var(--ink-3); }
 
 .line-side { display: flex; gap: 2px; align-items: center; padding-top: 4px; opacity: 0; transition: opacity .15s; }
+/* 非编辑态的普通日记行不预留右侧按钮宽度，让段落文字铺满整张纸面 */
+.line-row.is-text:not(:hover):not(:focus-within) .line-side { display: none; }
 .line-row:hover .line-side, .line-row:focus-within .line-side, .line-row.is-timed .line-side { opacity: 1; }
 .add-line-btn {
   margin-top: 10px; padding: 6px 10px; font-size: 12px; color: var(--ink-3);
@@ -812,11 +814,13 @@ input, textarea, select { outline: none; }
   .sync-badge { font-size: 11px; padding: 4px 8px; gap: 5px; }
   .avatar { display: none; }
   .running-bar { padding: 8px 14px; }
-  .workspace { display: block; padding: 14px 12px 88px; }
+  .workspace { display: block; padding: 12px 10px 88px; }
   .col-left, .col-right { display: none; }
   .col-left.mobile-visible, .col-right.mobile-visible { display: flex; }
   .desktop-only { display: none; }
-  .editor-panel, .stats-panel, .fixed-panel, .account-panel, .quick-focus-bar { padding: 16px; }
+  .editor-panel, .stats-panel, .fixed-panel, .account-panel, .quick-focus-bar { padding: 15px 14px; }
+  .line-row { padding: 4px 0; }
+  .drag-handle { display: none; }
   .line-list { min-height: 50vh; }
   .line-row.is-todo .line-side, .line-row:focus-within .line-side { opacity: 1; }
   .line-row:focus-within .line-convert { display: inline-flex; }
