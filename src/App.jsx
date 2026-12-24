@@ -17,11 +17,33 @@ const PAPER_THEMES = [
 export default function App() {
   const importInputRef = useRef(null)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [installPrompt, setInstallPrompt] = useState(null)
   const [paperTheme, setPaperTheme] = useState(() => {
     try { return localStorage.getItem('daylog_paper_theme') || 'warm' } catch { return 'warm' }
   })
   const app = useDaylog()
   const { user, authReady, data, dayRows, runningSessions, syncState, syncError, date, tab, setTab, now, toast } = app
+
+  useEffect(() => {
+    const onBeforeInstall = (e) => {
+      e.preventDefault()
+      setInstallPrompt(e)
+    }
+    const onInstalled = () => setInstallPrompt(null)
+    window.addEventListener('beforeinstallprompt', onBeforeInstall)
+    window.addEventListener('appinstalled', onInstalled)
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall)
+      window.removeEventListener('appinstalled', onInstalled)
+    }
+  }, [])
+
+  async function handleInstallApp() {
+    if (!installPrompt) return
+    installPrompt.prompt()
+    try { await installPrompt.userChoice } catch { /* ignore */ }
+    setInstallPrompt(null)
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = paperTheme
@@ -211,12 +233,16 @@ export default function App() {
                     <button className="btn-danger full" onClick={app.signOut}>退出登录</button>
                   </>
                 )}
+                {installPrompt && (
+                  <button className="btn-primary full" onClick={handleInstallApp}>
+                    📲 安装到手机/电脑桌面
+                  </button>
+                )}
                 <div className="help-box">
-                  <h3>{user.local ? '如何开启手机与电脑同步' : '已开启 Supabase 云同步'}</h3>
+                  <h3>添加到手机桌面（像 App 一样全屏打开）</h3>
                   <p>
-                    {user.local
-                      ? '点击上方「登录云端账号」，用邮箱注册并登录后，即可将本机笔记一键上传到你自己的 Supabase 云数据库，在手机和电脑上实时同步。'
-                      : '你的日记、待办、固定事项与计时已自动加密保存到个人 Supabase 云端；在手机浏览器打开同一网址并登录同一个邮箱，即可双端实时同步。'}
+                    请先用<strong>系统浏览器 / Chrome / Edge</strong>打开本页（不要停留在微信内置浏览器，微信右上角点「··· → 在默认浏览器中打开」）。
+                    荣耀浏览器：底部菜单 <strong>≡ → 添加到桌面 / 书签→桌面快捷方式</strong>；Chrome / Edge：右上角菜单 <strong>⋮ → 安装应用</strong>（或直接点上方安装按钮）。
                   </p>
                 </div>
               </section>
