@@ -213,6 +213,7 @@ input, textarea, select { outline: none; }
 .sync-badge {
   display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2);
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px;
+  white-space: nowrap; flex-shrink: 0;
 }
 .sync-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .sync-badge.syncing .dot { background: var(--accent); animation: blink 1s infinite; }
@@ -796,9 +797,20 @@ input, textarea, select { outline: none; }
 .toast-undo:hover { background: rgba(255,255,255,.12); }
 
 @media (max-width: 899px) {
-  .topbar { padding: 10px 14px; }
+  .topbar { padding: 8px 12px; gap: 6px; }
+  .date-nav { gap: 2px; flex-shrink: 0; }
+  .nav-arrow { width: 26px; height: 26px; font-size: 18px; }
+  .date-center { min-width: 52px; padding: 2px 2px; }
+  .date-title { font-size: 16px; }
+  .today-btn { font-size: 11px; padding: 2px 6px; }
   .desktop-spread-nav { display: none; }
+  .top-right { gap: 6px; flex-shrink: 0; }
+  .theme-swatches { padding: 3px 5px; gap: 4px; }
+  .theme-dot { width: 11px; height: 11px; }
+  .search-trigger { padding: 5px 8px; }
   .search-trigger-label { display: none; }
+  .sync-badge { font-size: 11px; padding: 4px 8px; gap: 5px; }
+  .avatar { display: none; }
   .running-bar { padding: 8px 14px; }
   .workspace { display: block; padding: 14px 12px 88px; }
   .col-left, .col-right { display: none; }
