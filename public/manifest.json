@@ -1,0 +1,14 @@
+{
+  "name": "24小时日程本",
+  "short_name": "日程本",
+  "description": "日记、待办与24小时时间统计，手机电脑实时同步",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f5f0",
+  "theme_color": "#f7f5f0",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
