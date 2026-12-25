@@ -300,13 +300,13 @@ input, textarea, select { outline: none; }
 }
 
 .qfb-list {
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 7px 8px;
 }
 .qfb-chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 7px 12px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-width: 66px; padding: 7px 14px; border-radius: 8px;
   background: var(--surface-2); border: 1px solid var(--line);
-  font-size: 13px; color: var(--ink);
+  font-size: 13.5px; color: var(--ink);
   transition: background .15s, border-color .15s, transform .1s, box-shadow .15s;
 }
 .qfb-chip:hover {
@@ -470,7 +470,7 @@ input, textarea, select { outline: none; }
 .seg-btn:disabled { opacity: .6; cursor: default; }
 
 .timer-readout {
-  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
 }
 .mode-tag { font-size: 11px; font-weight: 600; color: var(--ink-3); }
 .clock-face {
@@ -823,6 +823,9 @@ input, textarea, select { outline: none; }
   .col-left.mobile-visible, .col-right.mobile-visible { display: flex; }
   .desktop-only { display: none; }
   .editor-panel, .stats-panel, .fixed-panel, .account-panel, .quick-focus-bar { padding: 15px 14px; }
+  .quick-focus-bar { gap: 11px; padding: 14px 12px; }
+  .qfb-hero-btn { padding: 11px 22px; }
+  .qfb-chip { min-width: 62px; padding: 6px 13px; font-size: 13px; }
   .line-row { padding: 4px 0; }
   .drag-handle { display: none; }
   .line-timer-slot { padding-left: 0; }
@@ -830,6 +833,7 @@ input, textarea, select { outline: none; }
   .timer-main { gap: 6px; }
   .seg-btn { padding: 3px 7px; font-size: 11px; }
   .clock-face, .live-time { font-size: 15px; }
+  .accum-pill { padding: 1px 6px; font-size: 10.5px; white-space: nowrap; }
   .btn-timer-action { padding: 5px 10px; font-size: 11.5px; }
   .line-list { min-height: 50vh; }
   .line-row.is-todo .line-side, .line-row:focus-within .line-side { opacity: 1; }

@@ -27,9 +27,8 @@ export default function QuickFocusBar({ templates, onApply }) {
               <strong>{hero.title}</strong>
               <small>
                 {hero.mode === 'countdown' && hero.planned_seconds
-                  ? `倒计时 ${formatDuration(hero.planned_seconds, true)}`
-                  : '正计时'}
-                {' · 结束后补写事项'}
+                  ? `倒计时 ${formatDuration(hero.planned_seconds, true)} · 结束后补写事项`
+                  : '结束后补写事项'}
               </small>
             </span>
           </button>
@@ -38,23 +37,26 @@ export default function QuickFocusBar({ templates, onApply }) {
 
       {others.length > 0 && (
         <div className="qfb-list">
-          {others.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className="qfb-chip"
-              onClick={() => onApply(t)}
-              title={`点击添加「${t.title}」到日程本底部并开始计时`}
-            >
-              <span className="qfb-chip-name">{t.title}</span>
-              <span className="qfb-chip-divider" aria-hidden="true" />
-              <span className="qfb-chip-meta">
-                {t.mode === 'countdown' && t.planned_seconds
-                  ? formatDuration(t.planned_seconds, true)
-                  : '正计时'}
-              </span>
-            </button>
-          ))}
+          {others.map((t) => {
+            const hasCountdown = t.mode === 'countdown' && !!t.planned_seconds
+            return (
+              <button
+                key={t.id}
+                type="button"
+                className="qfb-chip"
+                onClick={() => onApply(t)}
+                title={`点击添加「${t.title}」到日程本底部并开始计时`}
+              >
+                <span className="qfb-chip-name">{t.title}</span>
+                {hasCountdown && (
+                  <>
+                    <span className="qfb-chip-divider" aria-hidden="true" />
+                    <span className="qfb-chip-meta">{formatDuration(t.planned_seconds, true)}</span>
+                  </>
+                )}
+              </button>
+            )
+          })}
         </div>
       )}
     </section>
