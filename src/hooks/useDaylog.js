@@ -215,7 +215,9 @@ export function useDaylog() {
         setSyncState('error')
       } else {
         setSyncState(navigator.onLine ? 'error' : 'offline')
-        setSyncError(err.message || '同步失败')
+        const msg = err.message || '同步失败'
+        setSyncError(msg)
+        if (!silent) showToast(`同步失败：${msg}`)
       }
       return null
     } finally {

@@ -64,18 +64,15 @@ function TimerControls({ row, sessions, now, onUpdateLine, onStart, onStop, onDe
           >倒计时</button>
         </div>
 
-        {/* 核心时钟读数区 */}
+        {/* 核心时钟读数区（不再重复展示与左侧滑块重复的模式文字，手机单行清爽展示） */}
         <div className="timer-readout">
           {running ? (
             <>
-              <span className={`live-badge ${isCountdown ? 'countdown' : 'stopwatch'}`}>
-                {isCountdown ? '倒计时' : '正计时'}
-              </span>
               <span className={`live-time ${remaining !== null && remaining === 0 ? 'timeup' : ''}`}>
-                {remaining !== null ? formatDuration(remaining) : formatDuration(elapsed)}
+                {remaining !== null ? `剩 ${formatDuration(remaining)}` : formatDuration(elapsed)}
               </span>
               {priorTotal > 0 && (
-                <span className="timer-meta">此前 {formatDuration(priorTotal, true)}</span>
+                <span className="timer-meta">+{formatDuration(priorTotal, true)}</span>
               )}
             </>
           ) : isCountdown ? (
@@ -86,7 +83,6 @@ function TimerControls({ row, sessions, now, onUpdateLine, onStart, onStop, onDe
                 title="点击修改倒计时时长"
                 onClick={() => setShowPresets((v) => !v)}
               >
-                <span className="mode-tag">倒计时</span>
                 <strong className="clock-face">{formatDuration(planned)}</strong>
                 <span className="caret">{showPresets ? '▴' : '▾'}</span>
               </button>
@@ -97,14 +93,13 @@ function TimerControls({ row, sessions, now, onUpdateLine, onStart, onStop, onDe
                   title="点击查看/管理历史计时"
                   onClick={() => setShowHistory((v) => !v)}
                 >
-                  累计 {formatDuration(total, true)}
+                  {formatDuration(total, true)}
                   {ended.length > 0 && <span className="caret">{showHistory ? '▴' : '▾'}</span>}
                 </button>
               )}
             </>
           ) : (
             <>
-              <span className="mode-tag">正计时</span>
               <strong className="clock-face muted">{formatDuration(total)}</strong>
               {ended.length > 0 && (
                 <button
@@ -316,18 +311,6 @@ function LineRow({
           onKeyDown={(e) => onKeyDown(e, row)}
           spellCheck={false}
         />
-        {isTodo && row.timed && !timerCollapsed && (
-          <TimerControls
-            row={row}
-            sessions={sessions}
-            now={now}
-            onUpdateLine={onUpdateLine}
-            onStart={onStart}
-            onStop={onStop}
-            onDeleteSession={onDeleteSession}
-            onCollapse={() => onToggleCollapse(row.localKey, true)}
-          />
-        )}
       </div>
 
       <div className="line-side">
@@ -369,6 +352,22 @@ function LineRow({
           <button className="icon-btn subtle" title="删除这一行" onClick={() => onDeleteLine(row.localKey)}>×</button>
         )}
       </div>
+
+      {/* 独立占满整行宽度，避免在手机端被右侧 ⏱ ↩ × 按钮挤成窄方块 */}
+      {isTodo && row.timed && !timerCollapsed && (
+        <div className="line-timer-slot">
+          <TimerControls
+            row={row}
+            sessions={sessions}
+            now={now}
+            onUpdateLine={onUpdateLine}
+            onStart={onStart}
+            onStop={onStop}
+            onDeleteSession={onDeleteSession}
+            onCollapse={() => onToggleCollapse(row.localKey, true)}
+          />
+        </div>
+      )}
 
     </div>
   )
@@ -538,20 +537,18 @@ export default function EntryEditor({
           <div className="editor-heading-row">
             <h2>日程本</h2>
             {date && <span className="date-stamp">{stampDate(date)}</span>}
+            {timedRows.length > 0 && (
+              <button
+                className="text-btn subtle-action header-collapse-btn"
+                onClick={toggleAllTimers}
+                title={hasExpandedTimer ? '一键收起所有计时面板' : '一键展开所有计时面板'}
+              >
+                {hasExpandedTimer ? '▴ 收起计时' : '▾ 展开计时'}
+              </button>
+            )}
           </div>
           <span>随手记录 · 输入「- 」或点「转待办」变成清单</span>
         </div>
-        {timedRows.length > 0 && (
-          <div className="header-actions">
-            <button
-              className="text-btn subtle-action"
-              onClick={toggleAllTimers}
-              title={hasExpandedTimer ? '一键收起所有计时面板' : '一键展开所有计时面板'}
-            >
-              {hasExpandedTimer ? '▴ 收起计时' : '▾ 展开计时'}
-            </button>
-          </div>
-        )}
       </div>
 
       {yesterdayPendingTodos.length > 0 && (
